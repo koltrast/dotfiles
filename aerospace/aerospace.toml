@@ -19,7 +19,7 @@ after-startup-command = [
 # ]
 
 # Start AeroSpace at login
-start-at-login = false
+start-at-login = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -69,7 +69,7 @@ automatically-unhide-macos-hidden-apps = true
     inner.vertical =   5
     outer.left =      7
     outer.bottom =     7
-    outer.top =        0
+    outer.top =        7
     outer.right =      7
 
 # 'main' binding mode declaration
@@ -133,6 +133,7 @@ automatically-unhide-macos-hidden-apps = true
     ctrl-alt-shift-5 = 'workspace 5'
     ctrl-alt-shift-6 = 'workspace 6'
 
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
     ctrl-alt-shift-cmd-1 = 'move-node-to-workspace 1'
     ctrl-alt-shift-cmd-2 = 'move-node-to-workspace 2'
@@ -140,7 +141,8 @@ automatically-unhide-macos-hidden-apps = true
     ctrl-alt-shift-cmd-4 = 'move-node-to-workspace 4'
     ctrl-alt-shift-cmd-5 = 'move-node-to-workspace 5'
     ctrl-alt-shift-cmd-6 = 'move-node-to-workspace 6'
-    
+
+
     ctrl-alt-shift-cmd-g = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
@@ -201,9 +203,21 @@ run = 'layout floating'
 if.app-id = 'com.culturedcode.ThingsMac'
 run = 'layout floating'
 
+[[on-window-detected]]
+if.app-id = 'com.tyme-app.Tyme3-macOS'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.hogbaysoftware.Bike'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.gnu.Emacs'
+run = 'layout floating'
+
 # Workspace 1
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty' 
+if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace 1'
 
 # Workspace 2 - Browser
@@ -234,7 +248,7 @@ run = ['layout floating','move-node-to-workspace 2']
 # Workspace 3 - Communication
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
-run = 'move-node-to-workspace 3'
+run = ['layout floating', 'move-node-to-workspace 3']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.mail'

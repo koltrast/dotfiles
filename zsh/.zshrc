@@ -1,13 +1,12 @@
 eval "$(starship init zsh)"
 
-autoload -Uz compinit
-compinit
+autoload -Uz compinit && compinit -u
 
 export EDITOR=nvim
-
+export SN_USE_SESSION=true
 export PATH=/opt/homebrew/bin:$PATH
 export PATH="$HOME/.rd/bin:$PATH"
-
+export PATH="$HOME/.config/emacs/bin:$PATH"
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # dotfiles
@@ -21,6 +20,8 @@ source <(fzf --zsh)
 
 alias t=task
 alias tw=timew
+alias e="$HOME/.config/scripts/obtf.sh"
+alias e="$HOME/.config/scripts/trialReset_TP.sh"
 
 # kubectl
 
