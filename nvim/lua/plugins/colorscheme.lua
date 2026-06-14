@@ -3,8 +3,8 @@ return {
     "rose-pine/neovim",
     name = "rose-pine",
     opts = {
-      variant = "auto",
-      dark_variant = "main",
+      variant = "auto", -- follow vim.o.background
+      dark_variant = "main", -- use "main" when background=dark
     },
   },
 
