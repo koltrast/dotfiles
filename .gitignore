@@ -8,3 +8,4 @@ nvim/spell/
 zsh/.zcompdump*
 karabiner/automatic_backups/
 .stfolder/
+aerc/accounts.conf
