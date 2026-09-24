@@ -8,10 +8,7 @@
 [pull]
 	rebase = false
 [core]
-	excludesfile = /Users/koltrast/.gitignore_global
-	editor = vim
-[commit]
-	template = /Users/koltrast/.gitmessage.txt
+	editor = nvim
 [safe]
 	directory = /opt/homebrew
 	directory = /opt/homebrew/Library/Taps/homebrew/homebrew-core
