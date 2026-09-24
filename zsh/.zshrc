@@ -36,3 +36,10 @@ HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory
+
+umask 0002
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+
+# Mammouth Code
+export PATH="$HOME/.mammouth/bin:$PATH"

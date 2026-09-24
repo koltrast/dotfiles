@@ -1,4 +1,5 @@
 # AeroSpace config
+config-version = 2
 
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
@@ -65,21 +66,12 @@ automatically-unhide-macos-hidden-apps = true
 #                 See:
 #                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-<<<<<<< ours
     inner.horizontal = 5
     inner.vertical =   5
     outer.left =      7
     outer.bottom =     7
     outer.top =        7
     outer.right =      7
-=======
-    inner.horizontal = 7
-    inner.vertical =   7
-    outer.left =      10
-    outer.bottom =     10
-    outer.top =        10
-    outer.right =      10
->>>>>>> theirs
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -151,10 +143,6 @@ automatically-unhide-macos-hidden-apps = true
     ctrl-alt-shift-cmd-5 = 'move-node-to-workspace 5'
     ctrl-alt-shift-cmd-6 = 'move-node-to-workspace 6'
 
-<<<<<<< ours
-
-=======
->>>>>>> theirs
     ctrl-alt-shift-cmd-g = 'fullscreen'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
@@ -216,7 +204,6 @@ if.app-id = 'com.culturedcode.ThingsMac'
 run = 'layout floating'
 
 [[on-window-detected]]
-<<<<<<< ours
 if.app-id = 'com.tyme-app.Tyme3-macOS'
 run = 'layout floating'
 
@@ -228,11 +215,10 @@ run = 'layout floating'
 if.app-id = 'org.gnu.Emacs'
 run = 'layout floating'
 
-=======
-if.app-id = 'com.hogbaysoftware.Bike'
+[[on-window-detected]]
+if.app-id = 'net.ankiweb.anki'
 run = 'layout floating'
 
->>>>>>> theirs
 # Workspace 1
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
@@ -252,14 +238,6 @@ if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-id = 'com.brave.Browser'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'net.mullvad.mullvadbrowser'
-run = ['move-node-to-workspace 2']
-
-[[on-window-detected]]
 if.app-id = 'org.torproject.torbrowser'
 run = ['layout floating','move-node-to-workspace 2']
 
@@ -277,6 +255,10 @@ if.app-id = 'com.apple.mail'
 run = ['layout floating', 'move-node-to-workspace 3']
 
 [[on-window-detected]]
+if.app-id = 'com.freron.MailMate'
+run = ['layout floating', 'move-node-to-workspace 3']
+
+[[on-window-detected]]
 if.app-id = 'com.apple.MobileSMS'
 run = ['layout floating', 'move-node-to-workspace 3']
 
@@ -289,17 +271,14 @@ if.app-id = 'org.whispersystems.signal-desktop'
 run = ['layout floating', 'move-node-to-workspace 3']
 
 # Workspace 4 - Notes
-[[on-window-detected]]
-if.app-id = 'md.obsidian'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'org.standardnotes.standardnotes'
-run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
 if.app-id = 'de.zettelkasten.TheArchive'
 run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = ['layout floating', 'move-node-to-workspace 4']
 
 [[on-window-detected]]
 if.app-id = 'net.shinyfrog.bear'
@@ -317,9 +296,17 @@ run = ['move-node-to-workspace 5']
 
 # Workspace 6 - Media
 [[on-window-detected]]
-if.app-id = 'com.audirvana.Audirvana-Studio'
+if.app-id = 'com.apple.podcasts'
+run = 'move-node-to-workspace 6'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
 run = 'move-node-to-workspace 6'
 
 [[on-window-detected]]
 if.app-id = 'com.qobuz.desktop'
+run = 'move-node-to-workspace 6'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari.WebApp.C4AF22E0-AB56-47C9-90FE-5BD82FDF06E0'
 run = 'move-node-to-workspace 6'

@@ -1,9 +1,32 @@
-# theme = catppuccin-latte
-theme = dark:Rose Pine,light:Rose Pine Dawn
-# font-family = JetBrainsMonoNL NFM Regular, NanumGothicCoding Regular
-font-size = 14
-background-blur-radius = 5
+theme = dark:catppuccin frappe,light:catppuccin latte
+
+font-family = JetBrainsMono Nerd Font
+font-size = 13.5
+font-thicken = true
+
+background-blur-radius = 20
+background-opacity = 0.95
+
+cursor-style = block
+cursor-style-blink = false
+cursor-click-to-move = true
+
 mouse-hide-while-typing = true
+clipboard-trim-trailing-spaces = true
+scrollback-limit = 1000
+
 window-decoration = true
 window-width = 84
 window-height = 24
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+window-save-state = always
+
+macos-titlebar-style = tabs
+macos-non-native-fullscreen = true
+
+shell-integration-features = cursor,sudo,title
+
+link-url = true
+copy-on-select = true
