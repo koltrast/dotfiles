@@ -97,11 +97,6 @@ run = 'layout floating'
 if.app-id = 'com.culturedcode.ThingsMac'
 run = 'layout floating'
 
-# Workspace 1 - Terminal
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-run = 'move-node-to-workspace 1'
-
 # Workspace 2 - Browser
 [[on-window-detected]]
 if.app-id = 'org.mozilla.firefox'
