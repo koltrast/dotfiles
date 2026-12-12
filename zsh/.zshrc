@@ -8,7 +8,9 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # PATH
 
-export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+if command -v brew >/dev/null 2>&1; then
+  export PATH="$(brew --prefix)/opt/node@24/bin:$PATH"
+fi
 export PATH="$HOME/.rd/bin:$PATH"
 export PATH="$HOME/.config/emacs/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"

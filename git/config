@@ -8,10 +8,7 @@
 [pull]
 	rebase = false
 [core]
+	excludesfile = ~/.gitignore_global
 	editor = nvim
-[safe]
-	directory = /opt/homebrew
-	directory = /opt/homebrew/Library/Taps/homebrew/homebrew-core
-	directory = /opt/homebrew/Library/Taps/homebrew/homebrew-cask
-	directory = /opt/homebrew/Library/Taps/nikitabobko/homebrew-tap
-	directory = /opt/homebrew/Library/Taps/railwaycat/homebrew-emacsmacport
+[commit]
+	template = ~/.gitmessage.txt
