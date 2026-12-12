@@ -1,17 +1,21 @@
 return {
   {
-    "rose-pine/neovim",
-    name = "rose-pine",
+    "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
     opts = {
-      variant = "auto", -- follow vim.o.background
-      dark_variant = "main", -- use "main" when background=dark
+      flavour = "auto", -- will be overridden by background-based logic below
+      background = {
+        light = "latte",
+        dark = "frappe",
+      },
     },
   },
-
+  -- Tell LazyVim to use catppuccin as the colorscheme
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "rose-pine",
+      colorscheme = "catppuccin",
     },
   },
 }

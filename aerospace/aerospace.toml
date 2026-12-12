@@ -1,171 +1,79 @@
 # AeroSpace config
+config-version = 2
 
-# You can use it to add commands that run after login to macOS user session.
-# 'start-at-login' needs to be 'true' for 'after-login-command' to work
-# Available commands: https://nikitabobko.github.io/AeroSpace/commands
-after-login-command = []
-
-# You can use it to add commands that run after AeroSpace startup.
-# 'after-startup-command' is run after 'after-login-command'
-# Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = [
-# 'exec-and-forget sketchybar',
-  #'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0'
-]
-
- # Notify Sketchybar about workspace change
-# exec-on-workspace-change = ['/bin/bash', '-c',
-#     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
-# ]
-
-# Start AeroSpace at login
 start-at-login = true
 
-# Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
-enable-normalization-flatten-containers = true
-enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 15
 
-# See: https://nikitabobko.github.io/AeroSpace/guide#layouts
-# The 'accordion-padding' specifies the size of accordion padding
-# You can set 0 to disable the padding feature
-accordion-padding = 30
-
-# Possible values: tiles|accordion
-default-root-container-layout = 'tiles'
-
-# Possible values: horizontal|vertical|auto
-# 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
-#               tall monitor (anything higher than wide) gets vertical orientation
-default-root-container-orientation = 'auto'
-
-# Mouse follows focus when focused monitor changes
-# Drop it from your config, if you don't like this behavior
-# See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
-# See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
-# Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 on-focus-changed = ['move-mouse window-lazy-center']
 
-# You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
-# Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
-# Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
 
-# Possible values: (qwerty|dvorak|colemak)
-# See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
-[key-mapping]
-    preset = 'qwerty'
-
-# Gaps between windows (inner-*) and between monitor edges (outer-*).
-# Possible values:
-# - Constant:     gaps.outer.top = 8
-# - Per monitor:  gaps.outer.top = [{ monitor.main = 16 }, { monitor."some-pattern" = 32 }, 24]
-#                 In this example, 24 is a default value when there is no match.
-#                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
-#                 See:
-#                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-    inner.horizontal = 7
-    inner.vertical =   7
-    outer.left =      10
-    outer.bottom =     10
-    outer.top =        10
-    outer.right =      10
+    inner.horizontal = 4
+    inner.vertical = 4
+    outer.left = 6
+    outer.bottom = 6
+    outer.top = 4
+    outer.right = 6
 
-# 'main' binding mode declaration
-# See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
-# 'main' binding mode must be always presented
-# Fallback value (if you omit the key): mode.main.binding = {}
 [mode.main.binding]
-
-    # All possible keys:
-    # - Letters.        a, b, c, ..., z
-    # - Numbers.        0, 1, 2, ..., 9
-    # - Keypad numbers. keypad0, keypad1, keypad2, ..., keypad9
-    # - F-keys.         f1, f2, ..., f20
-    # - Special keys.   minus, equal, period, comma, slash, backslash, quote, semicolon,
-    #                   backtick, leftSquareBracket, rightSquareBracket, space, enter, esc,
-    #                   backspace, tab, pageUp, pageDown, home, end, forwardDelete,
-    #                   sectionSign (ISO keyboards only, european keyboards only)
-    # - Keypad special. keypadClear, keypadDecimalMark, keypadDivide, keypadEnter, keypadEqual,
-    #                   keypadMinus, keypadMultiply, keypadPlus
-    # - Arrows.         left, down, up, right
-
-    # All possible modifiers: cmd, alt, ctrl, shift
-
-    # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-    # You can uncomment the following lines to open up terminal with alt + enter shortcut
-    # (like in i3)
-    # alt-enter = '''exec-and-forget osascript -e '
-    # tell application "Terminal"
-    #     do script
-    #     activate
-    # end tell'
-    # '''
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#layout
+    # Layout
     ctrl-alt-shift-slash = 'layout tiles horizontal vertical'
     ctrl-alt-shift-comma = 'layout accordion horizontal vertical'
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#focus
+    # Focus
     ctrl-alt-shift-h = 'focus left'
     ctrl-alt-shift-j = 'focus down'
     ctrl-alt-shift-k = 'focus up'
     ctrl-alt-shift-l = 'focus right'
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#move
-    ctrl-alt-shift-cmd-h = 'move left'
-    ctrl-alt-shift-cmd-j = 'move down'
-    ctrl-alt-shift-cmd-k = 'move up'
-    ctrl-alt-shift-cmd-l = 'move right'
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#resize
+    # Resize
     ctrl-alt-shift-y = 'resize smart -50'
     ctrl-alt-shift-p = 'resize smart +50'
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
+    # Workspaces
     ctrl-alt-shift-1 = 'workspace 1'
     ctrl-alt-shift-2 = 'workspace 2'
     ctrl-alt-shift-3 = 'workspace 3'
     ctrl-alt-shift-4 = 'workspace 4'
     ctrl-alt-shift-5 = 'workspace 5'
-    ctrl-alt-shift-6 = 'workspace 6'
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-    ctrl-alt-shift-cmd-1 = 'move-node-to-workspace 1'
-    ctrl-alt-shift-cmd-2 = 'move-node-to-workspace 2'
-    ctrl-alt-shift-cmd-3 = 'move-node-to-workspace 3'
-    ctrl-alt-shift-cmd-4 = 'move-node-to-workspace 4'
-    ctrl-alt-shift-cmd-5 = 'move-node-to-workspace 5'
-    ctrl-alt-shift-cmd-6 = 'move-node-to-workspace 6'
-
-    ctrl-alt-shift-cmd-g = 'fullscreen'
-
-    # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     ctrl-alt-shift-tab = 'workspace-back-and-forth'
-    # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
     ctrl-alt-shift-cmd-tab = 'move-workspace-to-monitor --wrap-around next'
 
-    # See: https://nikitabobko.github.io/AeroSpace/commands#mode
+    ctrl-alt-shift-w = 'fullscreen'
+
+    # Modes
+    ctrl-alt-shift-d = 'mode move'
     ctrl-alt-shift-semicolon = 'mode service'
 
-# Applications launcher
-    ctrl-alt-shift-enter = 'exec-and-forget open -n /Applications/Ghostty.app/'
-    ctrl-alt-shift-b = 'exec-and-forget open -n /Applications/Brave.app/'
+    # Applications launcher
+    ctrl-alt-shift-enter = 'exec-and-forget open -n -a Ghostty'
+    ctrl-alt-shift-s = 'exec-and-forget open -a Safari'
+    ctrl-alt-shift-m = 'exec-and-forget open -a MailMate'
+    ctrl-alt-shift-n = 'exec-and-forget open -a Calendar'
+    ctrl-alt-shift-a = 'exec-and-forget open ~'
 
+# Move windows / send them to a workspace
+[mode.move.binding]
+    h = 'move left'
+    j = 'move down'
+    k = 'move up'
+    l = 'move right'
+    1 = ['move-node-to-workspace 1', 'mode main']
+    2 = ['move-node-to-workspace 2', 'mode main']
+    3 = ['move-node-to-workspace 3', 'mode main']
+    4 = ['move-node-to-workspace 4', 'mode main']
+    5 = ['move-node-to-workspace 5', 'mode main']
+    esc = 'mode main'
+    enter = 'mode main'
 
-# 'service' binding mode declaration.
-# See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
     esc = ['reload-config', 'mode main']
     r = ['flatten-workspace-tree', 'mode main'] # reset layout
-    f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
+    f = ['layout floating tiling', 'mode main'] # toggle floating/tiling
     backspace = ['close-all-windows-but-current', 'mode main']
-
-    # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
-    #s = ['layout sticky tiling', 'mode main']
 
     ctrl-alt-shift-h = ['join-with left', 'mode main']
     ctrl-alt-shift-j = ['join-with down', 'mode main']
@@ -176,15 +84,7 @@ automatically-unhide-macos-hidden-apps = true
     up = 'volume up'
     shift-down = ['volume set 0', 'mode main']
 
-# Floating window
-[[on-window-detected]]
-if.app-name-regex-substring = 'finder'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-id = 'ch.protonvpn.mac'
-run = 'layout floating'
-
+# Floating windows
 [[on-window-detected]]
 if.app-id = 'net.freemacsoft.AppCleaner'
 run = 'layout floating'
@@ -194,18 +94,10 @@ if.app-id = 'com.apple.AppStore'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'app.reeder'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-id = 'com.culturedcode.ThingsMac'
 run = 'layout floating'
 
-[[on-window-detected]]
-if.app-id = 'com.hogbaysoftware.Bike'
-run = 'layout floating'
-
-# Workspace 1
+# Workspace 1 - Terminal
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace 1'
@@ -216,28 +108,12 @@ if.app-id = 'org.mozilla.firefox'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-id = 'app.zen-browser.zen'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
 if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
-if.app-id = 'com.brave.Browser'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'net.mullvad.mullvadbrowser'
-run = ['move-node-to-workspace 2']
-
-[[on-window-detected]]
-if.app-id = 'org.torproject.torbrowser'
-run = ['layout floating','move-node-to-workspace 2']
-
-[[on-window-detected]]
 if.app-id = 'org.keepassxc.keepassxc'
-run = ['layout floating','move-node-to-workspace 2']
+run = ['layout floating', 'move-node-to-workspace 2']
 
 # Workspace 3 - Communication
 [[on-window-detected]]
@@ -245,8 +121,8 @@ if.app-id = 'com.apple.iCal'
 run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.mail'
-run = ['layout floating', 'move-node-to-workspace 3']
+if.app-id = 'com.freron.MailMate'
+run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-id = 'com.apple.MobileSMS'
@@ -260,38 +136,19 @@ run = ['layout floating', 'move-node-to-workspace 3']
 if.app-id = 'org.whispersystems.signal-desktop'
 run = ['layout floating', 'move-node-to-workspace 3']
 
-# Workspace 4 - Notes
+# Workspace 5 - Media
 [[on-window-detected]]
-if.app-id = 'md.obsidian'
-run = 'move-node-to-workspace 4'
+if.app-id = 'com.apple.podcasts'
+run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
-if.app-id = 'org.standardnotes.standardnotes'
-run = 'move-node-to-workspace 4'
+if.app-id = 'fm.overcast.overcast'
+run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
-if.app-id = 'de.zettelkasten.TheArchive'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'net.shinyfrog.bear'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'org.standardnotes.standardnotes'
-run = ['layout floating', 'move-node-to-workspace 4']
-
-# Workspace 5
-
-[[on-window-detected]]
-if.app-id = 'com.captureone.captureone16'
-run = ['move-node-to-workspace 5']
-
-# Workspace 6 - Media
-[[on-window-detected]]
-if.app-id = 'com.audirvana.Audirvana-Studio'
-run = 'move-node-to-workspace 6'
+if.app-id = 'com.apple.Music'
+run = 'move-node-to-workspace 5'
 
 [[on-window-detected]]
 if.app-id = 'com.qobuz.desktop'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'

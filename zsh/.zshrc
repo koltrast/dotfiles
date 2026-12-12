@@ -1,15 +1,18 @@
 eval "$(starship init zsh)"
 
-autoload -Uz compinit
-compinit
+autoload -Uz compinit && compinit -u
 
 export EDITOR=nvim
+export SN_USE_SESSION=true
+export XDG_CONFIG_HOME="$HOME/.config"
 
-export PATH=/opt/homebrew/bin:$PATH
+# PATH
+
+export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
 export PATH="$HOME/.rd/bin:$PATH"
 export PATH="$HOME/.config/emacs/bin:$PATH"
-
-export XDG_CONFIG_HOME="$HOME/.config"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.mammouth/bin:$PATH"
 
 # dotfiles
 
@@ -22,6 +25,7 @@ source <(fzf --zsh)
 
 alias t=task
 alias tw=timew
+alias e="$HOME/.config/scripts/obtf.sh"
 
 # kubectl
 
@@ -35,3 +39,5 @@ HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory
+
+umask 0002
