@@ -1,7 +1,8 @@
 # Koltrast's Dotfiles
 
-These dotfiles are organized as GNU Stow packages. The repository's `.stowrc`
-targets `~/.config`, so package paths mirror paths below that directory.
+These dotfiles are managed with GNU Stow. The repository root is the common
+package, and `.stowrc` targets `~/.config`, so paths mirror paths below that
+directory. `karabiner-ansi` and `karabiner-iso` are separate optional packages.
 
 ## Install
 
@@ -12,16 +13,14 @@ configuration:
 printf '%s\n' 'export ZDOTDIR="$HOME/.config/zsh"' > ~/.zshenv
 ```
 
-Preview the packages you want before creating symlinks. Do **not** run `stow .`:
-the two Karabiner variants target the same destination and only one should be
-installed at a time.
+Preview the common package before creating symlinks. `.stowrc` excludes both
+Karabiner variant directories from the root package:
 
 ```sh
-stow --simulate --verbose aerc aerospace arsenik beets doom ghostty git newsboat nvim task timewarrior tmux zsh
+stow --simulate --verbose .
 ```
 
-After reviewing the preview, install the common packages with `stow` and the
-same package list.
+After reviewing the preview, install the common configuration with `stow .`.
 
 ## Karabiner: ISO and ANSI
 
@@ -40,4 +39,7 @@ stow --simulate --verbose karabiner-iso
 # After confirming the correct variant, replace --simulate with the real stow command.
 ```
 
-Avoid `stow .`; select the common packages and exactly one Karabiner package.
+Stow only the chosen variant, for example `stow --simulate --verbose karabiner-iso`
+(or `karabiner-ansi` on the ANSI Mac), then run the same command without
+`--simulate` after reviewing it. When switching variants, unstow the active one
+before stowing the other.
