@@ -5,7 +5,8 @@ tmux/plugins/
 nvim/spell/
 .zsh_history
 .zsh_sessions/
-zsh/.zcompdump*
-karabiner/automatic_backups/
+**/automatic_backups/
 .stfolder/
+zsh/.zcompcache/
+zsh/.zcompdump*
 aerc/accounts.conf
