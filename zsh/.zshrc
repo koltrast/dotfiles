@@ -18,7 +18,7 @@ export PATH="$HOME/.mammouth/bin:$PATH"
 
 # dotfiles
 
-alias dotfiles="cd ~/Repos/codeberg.org/kltrst/dotfiles/ && nvim"
+alias dotfiles="cd ~/Repos/github/koltrast/dotfiles/ && nvim"
 
 # fzf
 source <(fzf --zsh)
