@@ -8,7 +8,7 @@
 [pull]
 	rebase = false
 [core]
-	excludesfile = ~/.gitignore_global
+	excludesfile = ~/.config/git/ignore
 	editor = nvim
 [commit]
 	template = ~/.gitmessage.txt
