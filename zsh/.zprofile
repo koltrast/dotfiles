@@ -1,11 +1,9 @@
 # Only run on macOS
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-	# Initialize Homebrew on both Apple Silicon and Intel Macs.
+	# Initialize Homebrew on Apple Silicon.
 	if [[ -x /opt/homebrew/bin/brew ]]; then
 		eval "$(/opt/homebrew/bin/brew shellenv)"
-	elif [[ -x /usr/local/bin/brew ]]; then
-		eval "$(/usr/local/bin/brew shellenv)"
 	fi
 	export XDG_RUNTIME_DIR="$HOME"/Library/Caches/TemporaryItems
 fi
