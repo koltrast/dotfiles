@@ -2,20 +2,21 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
+    lazy = false,
     priority = 1000,
     opts = {
-      flavour = "auto", -- will be overridden by background-based logic below
+      flavour = "auto",
       background = {
         light = "latte",
         dark = "frappe",
       },
+      transparent_background = true,
     },
   },
-  -- Tell LazyVim to use catppuccin as the colorscheme
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      colorscheme = "catppuccin-nvim",
     },
   },
 }
