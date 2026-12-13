@@ -49,7 +49,7 @@ automatically-unhide-macos-hidden-apps = true
     ctrl-alt-shift-semicolon = 'mode service'
 
     # Applications launcher
-    ctrl-alt-shift-enter = 'exec-and-forget open -n -a Ghostty'
+    ctrl-alt-shift-enter = "exec-and-forget osascript -e 'tell application \"Ghostty\" to make new window'"
     ctrl-alt-shift-s = 'exec-and-forget open -a Safari'
     ctrl-alt-shift-m = 'exec-and-forget open -a MailMate'
     ctrl-alt-shift-n = 'exec-and-forget open -a Calendar'
