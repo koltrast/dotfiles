@@ -43,6 +43,7 @@ automatically-unhide-macos-hidden-apps = true
     ctrl-alt-shift-cmd-tab = 'move-workspace-to-monitor --wrap-around next'
 
     ctrl-alt-shift-w = 'fullscreen'
+    ctrl-alt-shift-q = 'close'
 
     # Modes
     ctrl-alt-shift-d = 'mode move'
@@ -50,11 +51,18 @@ automatically-unhide-macos-hidden-apps = true
 
     # Applications launcher
     ctrl-alt-shift-enter = "exec-and-forget osascript -e 'tell application \"Ghostty\" to make new window'"
-    ctrl-alt-shift-s = 'exec-and-forget open -a Safari'
+    ctrl-alt-shift-f = 'exec-and-forget open -a Safari'
+    ctrl-alt-shift-s = 'exec-and-forget open -a Firefox'
+    ctrl-alt-shift-e = '''exec-and-forget osascript -e '
+tell application "Ghostty"
+    set cfg to new surface configuration
+    set command of cfg to "/opt/homebrew/bin/yazi"
+    new window with configuration cfg
+end tell'
+'''
     ctrl-alt-shift-m = 'exec-and-forget open -a MailMate'
     ctrl-alt-shift-n = 'exec-and-forget open -a Calendar'
     ctrl-alt-shift-a = 'exec-and-forget open ~'
-    ctrl-alt-shift-e = 'exec-and-forget open -a Firefox'
 
 # Move windows / send them to a workspace
 [mode.move.binding]
