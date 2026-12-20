@@ -21,14 +21,14 @@ spacing = 4.0
 vert_placement = "right"
 
 [settings.layout.gaps.outer]
-top = 4
-left = 6
-bottom = 6
-right = 6
+top = 4.0
+left = 8.0
+bottom = 8.0
+right = 8.0
 
 [settings.layout.gaps.inner]
-horizontal = 4
-vertical = 4
+horizontal = 6.0
+vertical = 6.0
 
 [settings.gestures]
 enabled = true
@@ -52,15 +52,14 @@ app_rules = [
   # Workspace 3 - Communication
   { app_id = "com.apple.iCal", workspace = 2 },
   { app_id = "com.freron.MailMate", workspace = 2 },
-  { app_id = "com.apple.MobileSMS", workspace = 2, floating = true },
   { app_id = "ch.protonmail.desktop", workspace = 2, floating = true },
-  { app_id = "org.whispersystems.signal-desktop", workspace = 2, floating = true },
 
   # Workspace 5 - Media
   { app_id = "com.apple.podcasts", workspace = 4 },
-  { app_id = "fm.overcast.overcast", workspace = 4 },
+	{ app_id = "fm.overcast.overcast", floating = true, focus = false, workspace = 4 },
   { app_id = "com.apple.Music", workspace = 4 },
   { app_id = "com.qobuz.desktop", workspace = 4 },
+	{ app_id = "com.apple.systempreferences", floating = true, focus = true }
 ]
 
 [modifier_combinations]
@@ -111,6 +110,7 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 # Window state
 "Meh + Space" = { toggle_window_floating = { center = true, size = "smart" } }  # service-mode "f"
 "Ctrl + Alt + Shift + X" = "toggle_fullscreen_within_gaps"
+"Ctrl + Alt + Shift + Meta + X" = "toggle_focus_floating"
 "Hyper + E" = "unjoin_windows"
 
 # Launchers
