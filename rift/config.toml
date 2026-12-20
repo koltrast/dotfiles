@@ -11,7 +11,7 @@ window_insertion_point = "next_to_selection"
 [settings.ui.menu_bar]
 enabled = true
 display_style = "layout"
-show_fullscreen_indicator = true
+show_fullscreen_indicator = false
 mode = "active"
 active_label = "index"
 show_empty = false
@@ -109,8 +109,8 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 "Hyper + Right" = { join_window = "right" }
 
 # Window state
-"Meh + X" = "toggle_fullscreen"
-"Meh + Space" = { toggle_window_floating = { center = false, size = "smart" } }  # service-mode "f"
+"Meh + Space" = { toggle_window_floating = { center = true, size = "smart" } }  # service-mode "f"
+"Ctrl + Alt + Shift + X" = "toggle_fullscreen_within_gaps"
 "Hyper + E" = "unjoin_windows"
 
 # Launchers
@@ -121,4 +121,3 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 
 # Config / session
 "Hyper + Q" = "save_and_exit"
-"Ctrl + Alt + Shift + H" = "rotate_master_stack_next"
