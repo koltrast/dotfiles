@@ -1,0 +1,124 @@
+[settings]
+default_disable = false
+focus_follows_mouse = false
+mouse_follows_focus = true
+animate = true
+
+[settings.layout]
+mode = "bsp"
+window_insertion_point = "next_to_selection"
+
+[settings.ui.menu_bar]
+enabled = true
+display_style = "layout"
+show_fullscreen_indicator = true
+mode = "active"
+active_label = "index"
+show_empty = false
+
+[settings.ui.stack_line]
+spacing = 4.0
+vert_placement = "right"
+
+[settings.layout.gaps.outer]
+top = 4
+left = 6
+bottom = 6
+right = 6
+
+[settings.layout.gaps.inner]
+horizontal = 4
+vertical = 4
+
+[settings.gestures]
+enabled = true
+skip_empty = true
+
+[virtual_workspaces]
+mode = "per_display"
+default_workspace_count = 5
+workspace_names = ["1", "2", "3", "4", "5"]
+app_rules = [
+  # Floating
+  { app_id = "net.freemacsoft.AppCleaner", floating = true },
+  { app_id = "com.apple.AppStore", floating = true },
+  { app_id = "com.culturedcode.ThingsMac", floating = true },
+
+  # Workspace 2 - Browser
+  { app_id = "org.mozilla.firefox", workspace = 1 },
+  { app_id = "com.apple.Safari", workspace = 1 },
+  { app_id = "org.keepassxc.keepassxc", workspace = 1, floating = true },
+
+  # Workspace 3 - Communication
+  { app_id = "com.apple.iCal", workspace = 2 },
+  { app_id = "com.freron.MailMate", workspace = 2 },
+  { app_id = "com.apple.MobileSMS", workspace = 2, floating = true },
+  { app_id = "ch.protonmail.desktop", workspace = 2, floating = true },
+  { app_id = "org.whispersystems.signal-desktop", workspace = 2, floating = true },
+
+  # Workspace 5 - Media
+  { app_id = "com.apple.podcasts", workspace = 4 },
+  { app_id = "fm.overcast.overcast", workspace = 4 },
+  { app_id = "com.apple.Music", workspace = 4 },
+  { app_id = "com.qobuz.desktop", workspace = 4 },
+]
+
+[modifier_combinations]
+Meh = "Alt + Ctrl + Shift"
+Hyper = "Alt + Ctrl + Shift + Meta"
+
+[keys]
+# Layout
+"Meh + K" = "toggle_orientation"
+
+# Focus (qwerty hjkl -> ergol L R T I)
+"Meh + L" = { move_focus = "left" }
+"Meh + R" = { move_focus = "down" }
+"Meh + T" = { move_focus = "up" }
+"Meh + I" = { move_focus = "right" }
+
+# Resize (qwerty y / p)
+"Meh + J" = "resize_window_shrink"
+"Meh + Y" = "resize_window_grow"
+
+# Workspaces
+"Meh + 1" = { switch_to_workspace = 0 }
+"Meh + 2" = { switch_to_workspace = 1 }
+"Meh + 3" = { switch_to_workspace = 2 }
+"Meh + 4" = { switch_to_workspace = 3 }
+"Meh + 5" = { switch_to_workspace = 4 }
+"Meh + Tab" = "switch_to_last_workspace"
+
+# Move window to workspace (replaces "mode move" + number)
+"Hyper + 1" = { move_window_to_workspace = 0 }
+"Hyper + 2" = { move_window_to_workspace = 1 }
+"Hyper + 3" = { move_window_to_workspace = 2 }
+"Hyper + 4" = { move_window_to_workspace = 3 }
+"Hyper + 5" = { move_window_to_workspace = 4 }
+
+# Move window (replaces "mode move" + hjkl)
+"Hyper + L" = { move_node = "left" }
+"Hyper + R" = { move_node = "down" }
+"Hyper + T" = { move_node = "up" }
+"Hyper + I" = { move_node = "right" }
+
+# Join (replaces service-mode join-with)
+"Hyper + Left" = { join_window = "left" }
+"Hyper + Down" = { join_window = "down" }
+"Hyper + Up" = { join_window = "up" }
+"Hyper + Right" = { join_window = "right" }
+
+# Window state
+"Meh + X" = "toggle_fullscreen"
+"Meh + Space" = { toggle_window_floating = { center = false, size = "smart" } }  # service-mode "f"
+"Hyper + E" = "unjoin_windows"
+
+# Launchers
+"Meh + Enter" = { exec = ["/bin/bash", "-c", "osascript -e 'tell application \"Ghostty\" to make new window'"] }
+"Meh + A" = { exec = ["/bin/bash", "-c", "open ~"] }
+"Hyper + A" = { exec = ["/bin/bash", "-c", "open -na Ghostty --args -e /opt/homebrew/bin/yazi"] }
+"Meh + S" = { exec = ["/bin/bash", "-c", "open -a Firefox"] }
+
+# Config / session
+"Hyper + Q" = "save_and_exit"
+"Ctrl + Alt + Shift + H" = "rotate_master_stack_next"
