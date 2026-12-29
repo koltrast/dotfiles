@@ -1,16 +1,91 @@
-plugins: fromfilename lastgenre
-directory: ~/Music/beets
-library: ~/data/musiclibrary.db
+# --- Library ----------------------------------------------------------------
+directory: ~/Music/Library
+library: ~/Music/beets.db
 
-lastgenre:
-    auto: yes
-    canonical: yes
-    count: 1
-    force: yes
-    source: album
-    whitelist: yes
-    min_weight: 10
-    fallback:
-    separator: ', '
-    prefer_specific: no
-    title_case: yes
+# --- Secrets stay out of the dotfiles -----------------------------------------
+# Includes a file NOT tracked in your dotfiles, holding the Discogs token.
+# Create it once: ~/.config/beets/private.yaml with:
+#     discogs:
+#       user_token: YOUR_TOKEN_HERE
+include: [private.yaml]
+
+# --- Imports -----------------------------------------------------------------
+import:
+  write: yes # rewrite tags from the chosen source (like Picard)
+  copy: yes # copy new files into the library
+  resume: ask
+  incremental: yes
+  incremental_skip_later: yes
+  quiet_fallback:
+    asis # no MusicBrainz match => keep existing tags
+    # (this is the "as-is" behavior, crucial for niche music)
+  log: /Volumes/1TBSSD/backup/Music/beets_import.log
+  languages: en fr
+  ignore:
+    .AppleDouble ._* .DS_Store *~ desktop.ini *.lrc
+    # *.lrc: no more sidecars, embedded lyrics only
+
+# --- Directory layout: identical to Picard -------------------------------------
+# Artist/Album (Year)/NN Title.ext, with cover.jpg in the album folder
+paths:
+  default: $albumartist/$album ($year)/$track $title
+  comp: Compilations/$album ($year)/$track $title
+  singleton: _Singles/$artist - $title
+
+art_filename: cover # => cover.jpg / cover.png at the album root
+
+# --- Characters: keep unicode (Cyrillic, Korean, accents, •...) ----------------
+asciify_paths: no
+replace:
+  "[?]": ""
+  "[:]": ""
+  "[/]": ""
+# typographic apostrophes (’), dashes (‐), •, etc. are preserved
+
+# --- Tags: your Picard profile (ALBUMARTIST, LABEL, MEDIA, MB IDs...) ----------
+musicbrainz:
+  extra_tags: [year, media, label, barcode, catalognum, country, albumstatus]
+  # beets already writes artist/albumartist/MusicBrainz IDs by default; these
+  # extra fields bring the tags closer to Picard output (LABEL=, MEDIA=...)
+
+# --- Album art ----------------------------------------------------------------
+fetchart:
+  auto: yes
+  cautious: yes
+embedart:
+  auto: yes
+  remove_art_file: no
+
+# --- ReplayGain (album AND track), like Picard --------------------------------
+replaygain:
+  auto: yes # computed automatically on every import
+  backend:
+    metaflac # ships with "brew install flac"; writes the classic
+    # REPLAYGAIN_TRACK/ALBUM_GAIN/PEAK tags (like Picard)
+  overwrite: yes
+
+# --- Companion files (no more .lrc: embedded lyrics only) ----------------------
+plugins: fetchart embedart replaygain discogs bandcamp filetote mbsubmit duplicates
+filetote:
+  extensions: .jpg .jpeg .png .pdf .log
+
+# --- Alternative sources for niche music ---------------------------------------
+# MusicBrainz first, then Discogs and Bandcamp (via beetcamp)
+match:
+  strong_rec_thresh: 0.04
+discogs:
+  index_fields: catalogno label artist
+  # user_token lives in private.yaml (see "include" at the top), not here
+  # fill in from https://www.discogs.com/settings/developers
+bandcamp:
+  preferred_media: Digital Media
+  include_digital_only_tracks: yes
+  art: yes
+  genre:
+    capitalize: no
+    maximum: 0
+
+# --- Quality of life ------------------------------------------------------------
+ui:
+  color: yes
+per_disc_numbering: no # multi-disc albums numbered continuously (01..NN)
