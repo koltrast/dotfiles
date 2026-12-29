@@ -3,6 +3,7 @@ eval "$(starship init zsh)"
 autoload -Uz compinit && compinit -u
 
 export EDITOR=nvim
+export VISUAL=nvim
 export SN_USE_SESSION=true
 export XDG_CONFIG_HOME="$HOME/.config"
 
@@ -20,8 +21,21 @@ export PATH="$HOME/.mammouth/bin:$PATH"
 
 alias dotfiles="cd ~/Repos/github.com/koltrast/dotfiles/ && nvim"
 
+# yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+		builtin cd -- "$cwd"
+	fi
+	rm -f -- "$tmp"
+}
+
 # fzf
 source <(fzf --zsh)
+
+# ---- Zoxide (better cd) ----
+eval "$(zoxide init zsh)"
 
 # Taskwarrior & Timewarrior
 
