@@ -10,3 +10,4 @@ nvim/spell/
 zsh/.zcompcache/
 zsh/.zcompdump*
 aerc/accounts.conf
+beets/private.yaml
