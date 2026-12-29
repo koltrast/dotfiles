@@ -10,11 +10,12 @@ window_insertion_point = "next_to_selection"
 
 [settings.ui.menu_bar]
 enabled = true
-display_style = "layout"
+display_style = "label"
 show_fullscreen_indicator = false
 mode = "active"
 active_label = "index"
 show_empty = false
+current_display_only = false
 
 [settings.ui.stack_line]
 spacing = 4.0
@@ -53,13 +54,12 @@ app_rules = [
   { app_id = "com.apple.iCal", workspace = 2 },
   { app_id = "com.freron.MailMate", workspace = 2 },
   { app_id = "ch.protonmail.desktop", workspace = 2, floating = true },
-
-  # Workspace 5 - Media
-  { app_id = "com.apple.podcasts", workspace = 4 },
 	{ app_id = "fm.overcast.overcast", floating = true, focus = false, workspace = 4 },
   { app_id = "com.apple.Music", workspace = 4 },
   { app_id = "com.qobuz.desktop", workspace = 4 },
-	{ app_id = "com.apple.systempreferences", floating = true, focus = true }
+	{ app_id = "com.apple.systempreferences", floating = true, focus = true },
+	{ app_id = "app.zen-browser.zen", focus = false, workspace = 1 },
+	{ app_id = "com.apple.finder", focus = true }
 ]
 
 [modifier_combinations]
@@ -77,8 +77,8 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 "Meh + I" = { move_focus = "right" }
 
 # Resize (qwerty y / p)
-"Meh + J" = "resize_window_shrink"
-"Meh + Y" = "resize_window_grow"
+"Meh + J" = { resize_window_shrink = "smart" }
+"Meh + Y" = { resize_window_grow = "smart" }
 
 # Workspaces
 "Meh + 1" = { switch_to_workspace = 0 }
@@ -116,8 +116,8 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 # Launchers
 "Meh + Enter" = { exec = ["/bin/bash", "-c", "osascript -e 'tell application \"Ghostty\" to make new window'"] }
 "Meh + A" = { exec = ["/bin/bash", "-c", "open ~"] }
-"Hyper + A" = { exec = ["/bin/bash", "-c", "open -na Ghostty --args -e /opt/homebrew/bin/yazi"] }
-"Meh + S" = { exec = ["/bin/bash", "-c", "open -a Firefox"] }
+"Hyper + A" = { exec = ["/bin/bash", "-c", "open -na Ghostty --args -e ~/.local/bin/yazi"] }
+"Meh + S" = { exec = ["/bin/bash", "-c", "open -a Zen"] }
 
 # Config / session
 "Hyper + Q" = "save_and_exit"
