@@ -6,7 +6,7 @@
 #   1. New albums  : beet import -A ~/Music/Music_Library (tags as-is, RG computed)
 #   2. Tag edits   : done in Meta (genres from RYM by hand)
 #   3. After Meta  : beet update && beet move -p (base follows files, files re-shelved)
-#   4. RG on demand: beet replaygain album:... (album + track, default backend)
+#   4. RG on demand: beet replaygain album:... (ffmpeg backend, ReplayGain 2.0)
 
 # --- Library ----------------------------------------------------------------
 directory: ~/Music/Music_Library
@@ -65,11 +65,12 @@ embedart:
 #   beet replaygain album:...     # one album (tracks + album gain)
 replaygain:
   auto: yes # computed automatically on every import
-  backend: bs1770 # beets default: EBU R128 family, pure Python, any format
+  backend: ffmpeg # BS.1770 / EBU R128 measurement, all formats, needs ffmpeg (brew)
+  targetlevel: 89 # ReplayGain 2.0 reference (-18 LUFS), same as rsgain/Picard
   overwrite: no # never touch albums that already carry RG tags
 
 # --- Plugins ----------------------------------------------------------
-# All built-in, no pipx inject needed. Backend bs1770 needs no external binary.
+# All built-in, no pipx inject needed. RG backend = ffmpeg (already in brew).
 plugins: replaygain filetote duplicates fetchart embedart
 filetote:
   extensions: .jpg .jpeg .png .pdf .log
