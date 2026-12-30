@@ -59,7 +59,10 @@ app_rules = [
   { app_id = "com.qobuz.desktop", workspace = 4 },
 	{ app_id = "com.apple.systempreferences", floating = true, focus = true },
 	{ app_id = "app.zen-browser.zen", focus = false, workspace = 1 },
-	{ app_id = "com.apple.finder", focus = true }
+	{ app_id = "com.apple.finder", focus = true },
+	# Meta: main window ("Meta" title) tiled, all sub-windows floating
+	{ app_id = "com.nightbirdsevolve.Meta", title_regex = "^Meta$", floating = false, focus = false },
+	{ app_id = "com.nightbirdsevolve.Meta", floating = true, focus = false }
 ]
 
 [modifier_combinations]
