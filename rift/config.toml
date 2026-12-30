@@ -43,7 +43,6 @@ app_rules = [
   # Floating
   { app_id = "net.freemacsoft.AppCleaner", floating = true },
   { app_id = "com.apple.AppStore", floating = true },
-  { app_id = "com.culturedcode.ThingsMac", floating = true },
 
   # Workspace 2 - Browser
   { app_id = "org.mozilla.firefox", workspace = 1 },
@@ -52,13 +51,18 @@ app_rules = [
 
   # Workspace 3 - Communication
   { app_id = "com.apple.iCal", workspace = 2 },
-  { app_id = "com.freron.MailMate", workspace = 2 },
+  # MailMate: main window (title ends with "(N messages)") tiled, sub-windows floating
+  { app_id = "com.freron.MailMate", title_regex = '\([0-9]+( of [0-9]+)? messages?\)$', floating = false, focus = true, workspace = 2 },
+  { app_id = "com.freron.MailMate", floating = true, focus = true, workspace = 2 },
+  # Apple Mail: main window (title ends with "· N messages") tiled, sub-windows floating
+  { app_id = "com.apple.mail", title_regex = '· [0-9]+ messages?$', floating = false },
+  { app_id = "com.apple.mail", floating = true },
   { app_id = "ch.protonmail.desktop", workspace = 2, floating = true },
 	{ app_id = "fm.overcast.overcast", floating = true, focus = false, workspace = 4 },
   { app_id = "com.apple.Music", workspace = 4 },
   { app_id = "com.qobuz.desktop", workspace = 4 },
 	{ app_id = "com.apple.systempreferences", floating = true, focus = true },
-	{ app_id = "app.zen-browser.zen", focus = false, workspace = 1 },
+	{ app_id = "app.zen-browser.zen", focus = true, workspace = 1 },
 	{ app_id = "com.apple.finder", focus = true },
 	# Meta: main window ("Meta" title) tiled, all sub-windows floating
 	{ app_id = "com.nightbirdsevolve.Meta", title_regex = "^Meta$", floating = false, focus = false },
@@ -121,6 +125,7 @@ Hyper = "Alt + Ctrl + Shift + Meta"
 "Meh + A" = { exec = ["/bin/bash", "-c", "open ~"] }
 "Hyper + A" = { exec = ["/bin/bash", "-c", "open -na Ghostty --args -e ~/.local/bin/yazi"] }
 "Meh + S" = { exec = ["/bin/bash", "-c", "open -a Zen"] }
+"Meh + H" = { exec = ["/bin/bash", "-c", "open -a MailMate"] }
 
 # Config / session
 "Hyper + Q" = "save_and_exit"
