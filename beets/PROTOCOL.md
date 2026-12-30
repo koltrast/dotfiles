@@ -128,6 +128,32 @@ beet import -A ~/Music/Music_Library          # re-register the real files
 ### Duplicates on import
 Always **[S]kip new** if the files are identical; **never Keep all**.
 
+### Duplicate files outside the database (December 2026 lesson)
+`beet duplicates` only compares **database entries**: files present on disk but
+never registered are invisible to it. Symptom encountered: in the same album
+folder, two "twin" files with different spellings (`06 22,23,24.flac` /
+`06 222324.flac`, `Déjà` / `Deja`, stripped featuring punctuation), leftovers
+from old moves run under different naming rules. Cleaned up on 2026-12-30:
+12 sure duplicates quarantined then deleted (Laylow ×9, 이상은 ×2, MEZERG ×1).
+
+**Prevention (final rules)**:
+1. **One naming authority: beets.** No file is ever renamed or moved outside
+   `beet import` / `beet move` (no renaming in Meta on library files, no
+   Finder F2).
+2. **One entry path: beets import.** Albums enter via `beet import -A` and
+   nothing else (no drag-and-drop into Music_Library).
+3. **Never interrupt an import/move mid-write**; when in doubt,
+   `beet move -p` first.
+
+**Reusable audit** (run after every import session, or once a month): the
+`~/Music/audit_doublons` script crosses the database and the disk in NFC,
+lists sure duplicates (outside the DB + byte-identical to a registered file)
+and files to examine (covers, .lrc, PDF — never touched).
+```bash
+~/Music/audit_doublons                # audit only, changes nothing
+~/Music/audit_doublons --quarantine   # moves sure duplicates to quarantine
+```
+
 ### Old RG values in the database
 RG values imported before December 2026 in the database (around -6 dB) differ
 by ~2 dB from the files' values (around -8 dB): different old Picard target.
@@ -145,7 +171,8 @@ beet ls -f '$albumartist | $album | $genre' year:2020..
 beet ls -a 'format:FLAC 24'        # hi-res albums
 
 # Library health
-beet duplicates                     # duplicates
+beet duplicates                     # duplicates (DB entries only!)
+~/Music/audit_doublons              # on-disk duplicates vs DB (audit only)
 beet update -p                      # dry-run file/database drift
 
 # Genres (all entered by hand via Meta, never automatically)
@@ -182,3 +209,6 @@ beet update -p                      # dry-run file/database drift
 - Canonical path structure: `albumartist/Album (Year)/NN title.flac`,
   compilations in `Compilations/`, artwork `cover.jpg/png` at the album root.
 - Variable bitrate between tracks: normal (FLAC VBR), do not "fix".
+- Never rename/move a library file outside beets (anti-duplicate rule, see §5).
+  When in doubt about on-disk duplicates: run `~/Music/audit_doublons` instead
+  of cleaning by hand (NFD/NFC names defeat manual comparisons).
