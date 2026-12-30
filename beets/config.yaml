@@ -1,32 +1,37 @@
-# --- Library ----------------------------------------------------------------
-directory: ~/Music/Library
-library: ~/Music/beets.db
+# beets configuration: Meta is the source of truth for tags,
+# beets computes ReplayGain, enforces the layout, and catalogues everything.
+# Target location: ~/.config/beets/config.yaml
+#
+# Workflow this config implements:
+#   1. New albums  : beet import -A ~/Music/Music_Library (tags as-is, RG computed)
+#   2. Tag edits   : done in Meta (genres from RYM by hand)
+#   3. After Meta  : beet update && beet move -p (base follows files, files re-shelved)
+#   4. RG on demand: beet replaygain album:... (album + track, default backend)
 
-# --- Secrets stay out of the dotfiles -----------------------------------------
-# Includes a file NOT tracked in your dotfiles, holding the Discogs token.
-# Create it once: ~/.config/beets/private.yaml with:
-#     discogs:
-#       user_token: YOUR_TOKEN_HERE
-include: [private.yaml]
+# --- Library ----------------------------------------------------------------
+directory: ~/Music/Music_Library
+library: ~/Music/beets.db
 
 # --- Imports -----------------------------------------------------------------
 import:
-  write: yes # rewrite tags from the chosen source (like Picard)
+  write:
+    no # NEVER rewrite tags: Meta owns the tags.
+    # beets reads them into the database, nothing more.
   copy: yes # copy new files into the library
   resume: ask
   incremental: yes
   incremental_skip_later: yes
   quiet_fallback:
     asis # no MusicBrainz match => keep existing tags
-    # (this is the "as-is" behavior, crucial for niche music)
-  log: /Volumes/1TBSSD/backup/Music/beets_import.log
+    # (the "as-is" behavior, crucial for niche music)
+  log: ~/Music/beets_import.log
   languages: en fr
   ignore:
     .AppleDouble ._* .DS_Store *~ desktop.ini *.lrc
     # *.lrc: no more sidecars, embedded lyrics only
 
 # --- Directory layout: identical to Picard -------------------------------------
-# Artist/Album (Year)/NN Title.ext, with cover.jpg in the album folder
+# albumartist/Album (Year)/NN Title.ext, with cover.jpg in the album folder
 paths:
   default: $albumartist/$album ($year)/$track $title
   comp: Compilations/$album ($year)/$track $title
@@ -41,49 +46,33 @@ replace:
   "[:]": ""
   "[/]": ""
 # typographic apostrophes (’), dashes (‐), •, etc. are preserved
-
-# --- Tags: your Picard profile (ALBUMARTIST, LABEL, MEDIA, MB IDs...) ----------
-musicbrainz:
-  extra_tags: [year, media, label, barcode, catalognum, country, albumstatus]
-  # beets already writes artist/albumartist/MusicBrainz IDs by default; these
-  # extra fields bring the tags closer to Picard output (LABEL=, MEDIA=...)
+# Note: after a Meta session, `beet move -p` may show "identical" renames:
+# that is NFC/NFD Unicode normalization. It is safe to confirm.
 
 # --- Album art ----------------------------------------------------------------
+# Manual: covers are managed in Meta. The plugins stay available on demand:
+#   beet fetchart 'album:...'   /   beet embedart 'album:...'
 fetchart:
-  auto: yes
+  auto: no # no automatic tag/art touching on import
   cautious: yes
 embedart:
-  auto: yes
+  auto: no
   remove_art_file: no
 
-# --- ReplayGain (album AND track), like Picard --------------------------------
+# --- ReplayGain (album AND track), computed by BEETS --------------------------
+# This is now the single source of truth for RG (drop the metaflac CLI loop).
+#   beet replaygain              # everything missing/outdated
+#   beet replaygain album:...     # one album (tracks + album gain)
 replaygain:
   auto: yes # computed automatically on every import
-  backend:
-    metaflac # ships with "brew install flac"; writes the classic
-    # REPLAYGAIN_TRACK/ALBUM_GAIN/PEAK tags (like Picard)
-  overwrite: yes
+  backend: bs1770 # beets default: EBU R128 family, pure Python, any format
+  overwrite: no # never touch albums that already carry RG tags
 
-# --- Companion files (no more .lrc: embedded lyrics only) ----------------------
-plugins: fetchart embedart replaygain discogs bandcamp filetote mbsubmit duplicates
+# --- Plugins ----------------------------------------------------------
+# All built-in, no pipx inject needed. Backend bs1770 needs no external binary.
+plugins: replaygain filetote duplicates fetchart embedart
 filetote:
   extensions: .jpg .jpeg .png .pdf .log
-
-# --- Alternative sources for niche music ---------------------------------------
-# MusicBrainz first, then Discogs and Bandcamp (via beetcamp)
-match:
-  strong_rec_thresh: 0.04
-discogs:
-  index_fields: catalogno label artist
-  # user_token lives in private.yaml (see "include" at the top), not here
-  # fill in from https://www.discogs.com/settings/developers
-bandcamp:
-  preferred_media: Digital Media
-  include_digital_only_tracks: yes
-  art: yes
-  genre:
-    capitalize: no
-    maximum: 0
 
 # --- Quality of life ------------------------------------------------------------
 ui:
