@@ -12,3 +12,4 @@ zsh/.zcompdump*
 aerc/accounts.conf
 beets/private.yaml
 beets/state.pickle
+aerc/notmuch-queries
