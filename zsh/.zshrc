@@ -37,11 +37,34 @@ source <(fzf --zsh)
 # ---- Zoxide (better cd) ----
 eval "$(zoxide init zsh)"
 
-# Taskwarrior & Timewarrior
+# time tracking with klog
+export KLOG_DIR="$HOME/Repos/local/timetracking"
 
-alias t=task
-alias tw=timew
-alias e="$HOME/.config/scripts/obtf.sh"
+# clock in: create today's record with the right should-total if needed, then open a range
+tin() {
+  local f="$KLOG_DIR/$(date +%Y).klg"
+  grep -q "^$(date +%F) " "$f" 2>/dev/null || {
+    case $(date +%u) in
+      1|2|3|4) printf '\n%s (7h45m!)\n' "$(date +%F)" >> "$f" ;;
+      5)       printf '\n%s (7h30m!)\n' "$(date +%F)" >> "$f" ;;
+      *)       printf '\n%s (0h!)\n'      "$(date +%F)" >> "$f" ;;
+    esac
+  }
+  klog start "$f" "$@"
+  git -C "$KLOG_DIR" add -A && git -C "$KLOG_DIR" commit -qm "clock in $(date '+%F %H:%M')"
+}
+
+# clock out
+tout() {
+  klog stop "$KLOG_DIR/$(date +%Y).klg" "$@"
+  git -C "$KLOG_DIR" add -A && git -C "$KLOG_DIR" commit -qm "clock out $(date '+%F %H:%M')"
+}
+
+# queries
+alias tday='klog today $HOME/Repos/local/timetracking/$(date +%Y).klg'
+alias tweek='klog report --week $HOME/Repos/local/timetracking/$(date +%Y).klg'
+alias tsolde='klog total --diff $HOME/Repos/local/timetracking/*.klg'
+alias ttag='klog report --tags --month $HOME/Repos/local/timetracking/$(date +%Y).klg'
 
 # kubectl
 
