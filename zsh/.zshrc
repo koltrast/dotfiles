@@ -61,10 +61,13 @@ tout() {
 }
 
 # queries
-alias tday='klog today $HOME/Repos/local/timetracking/$(date +%Y).klg'
-alias tweek='klog report --week $HOME/Repos/local/timetracking/$(date +%Y).klg'
-alias tsolde='klog total --diff $HOME/Repos/local/timetracking/*.klg'
-alias ttag='klog report --tags --month $HOME/Repos/local/timetracking/$(date +%Y).klg'
+alias tday='klog today --now $KLOG_DIR/$(date +%Y).klg'
+alias tgoal='klog today --diff --now $KLOG_DIR/$(date +%Y).klg'
+alias tweek='klog report --this-week $KLOG_DIR/$(date +%Y).klg'
+alias tmonth='klog report --this-month $KLOG_DIR/$(date +%Y).klg'
+alias ttag='klog tags --this-month $KLOG_DIR/$(date +%Y).klg'
+alias tyear='klog total --diff --period $(date +%Y) $KLOG_DIR/$(date +%Y).klg'
+alias tsolde='klog total --diff $KLOG_DIR/*.klg'
 
 # kubectl
 
